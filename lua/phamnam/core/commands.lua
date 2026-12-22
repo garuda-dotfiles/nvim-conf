@@ -1,0 +1,11 @@
+local command = vim.api.nvim_create_user_command
+
+command("ToggleFormatter", function()
+  vim.b.disable_autoformat = not vim.b.disable_autoformat
+  vim.notify("Format on save " .. (vim.b.disable_autoformat and "off" or "on") .. " for this buffer")
+end, { desc = "Toggle format on save for the current buffer" })
+
+command("ToggleAutoformat", function()
+  vim.g.disable_autoformat = not vim.g.disable_autoformat
+  vim.notify("Format on save " .. (vim.g.disable_autoformat and "off" or "on"))
+end, { desc = "Toggle format on save everywhere" })
