@@ -88,14 +88,14 @@ function M.open_package_json()
     title_pos = "center",
   })
   for _, lhs in ipairs({ "q", "<Esc>" }) do
-    vim.keymap.set("n", lhs, "<Cmd>close<CR>", { buffer = buf, nowait = true })
+    vim.keymap.set("n", lhs, "<Cmd>close<CR>", { buf = buf, nowait = true })
   end
   vim.api.nvim_create_autocmd("WinClosed", {
     pattern = tostring(win),
     once = true,
     callback = function()
       for _, lhs in ipairs({ "q", "<Esc>" }) do
-        pcall(vim.keymap.del, "n", lhs, { buffer = buf })
+        pcall(vim.keymap.del, "n", lhs, { buf = buf })
       end
     end,
   })
