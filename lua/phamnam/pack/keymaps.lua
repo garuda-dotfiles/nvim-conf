@@ -193,7 +193,17 @@ map("<A-i>", function()
 end, "Terminal (float)", { mode = { "n", "t" } })
 for _, lhs in ipairs({ "<C-/>", "<C-_>" }) do -- some terminals send <C-_> for Ctrl+/
   map(lhs, function()
-    Snacks.terminal.toggle(nil, { cwd = Phamnam.root.get(), count = 1 })
+    Snacks.terminal.toggle(nil, {
+      cwd = Phamnam.root.get(),
+      count = 1,
+      win = {
+        -- Inside the terminal the project root is unknown, so toggling there would open another one
+        keys = {
+          hide_slash = { "<C-/>", "hide", desc = "Hide terminal", mode = { "n", "t" } },
+          hide_underscore = { "<C-_>", "hide", desc = "Hide terminal", mode = { "n", "t" } },
+        },
+      },
+    })
   end, "Terminal (bottom)", { mode = { "n", "t" } })
 end
 
