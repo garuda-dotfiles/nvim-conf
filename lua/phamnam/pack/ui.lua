@@ -152,7 +152,7 @@ require("incline").setup({
     },
   },
   window = { margin = { vertical = 0, horizontal = 1 }, zindex = 10 },
-  hide = { cursorline = true },
+  hide = { cursorline = "smart" }, -- only when the cursor or selection is under the label
   render = function(props)
     local name = vim.fs.basename(vim.api.nvim_buf_get_name(props.buf))
     if name == "" then
@@ -160,5 +160,12 @@ require("incline").setup({
     end
     local icon, hl = MiniIcons.get("file", name)
     return { { icon, group = hl }, " ", (vim.bo[props.buf].modified and "[+] " or "") .. name }
+  end,
+})
+-- incline only rescans windows on WinNew/WinClosed, so it misses a file that replaces the dashboard
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  desc = "Show the filename when a file replaces the dashboard",
+  callback = function()
+    vim.api.nvim_exec_autocmds("WinNew", { group = "incline" })
   end,
 })
