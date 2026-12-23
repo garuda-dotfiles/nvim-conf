@@ -81,7 +81,7 @@ vim.g.rustaceanvim = function()
       },
     },
     dap = {
-      adapter = require("rustaceanvim.config").get_codelldb_adapter(vim.fn.exepath("codelldb"), lldb .. library),
+      adapter = require("rustaceanvim.config").get_codelldb_adapter(Phamnam.adapter.path("codelldb"), lldb .. library),
     },
   }
 end

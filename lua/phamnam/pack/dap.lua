@@ -3,7 +3,7 @@ local dap, dapui = require("dap"), require("dapui")
 
 dapui.setup()
 require("nvim-dap-virtual-text").setup({})
-require("dap-go").setup()
+require("dap-go").setup({ delve = { path = Phamnam.adapter.path("dlv") } })
 
 vim.api.nvim_set_hl(0, "DapStoppedLine", { default = true, link = "Visual" })
 local sign = vim.fn.sign_define
@@ -27,7 +27,7 @@ dap.adapters["pwa-node"] = {
   type = "server",
   host = "localhost",
   port = "${port}",
-  executable = { command = vim.fn.exepath("js-debug-adapter"), args = { "${port}" } },
+  executable = Phamnam.adapter.js_debug(),
 }
 for _, ft in ipairs({ "javascript", "javascriptreact", "typescript", "typescriptreact" }) do
   dap.configurations[ft] = {
